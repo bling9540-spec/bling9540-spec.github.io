@@ -247,7 +247,7 @@
   .ph-name{font-size:15px;font-weight:750;color:var(--ink);letter-spacing:-.025em;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
   .ph-sub{font-size:11.5px;color:var(--muted);margin-top:3px}
   .panel-body{overflow:auto;padding:0 16px 18px}
-  .sec{padding:15px 0;border-bottom:1px solid var(--line-2)}
+  .sec{padding:13px 0;border-bottom:1px solid var(--line-2)}
   .sec:last-child{border-bottom:0;padding-bottom:4px}
   .sec-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
   .sec-h h3{margin:0;font-size:11px;font-weight:750;letter-spacing:.06em;color:var(--soft);text-transform:uppercase}
@@ -637,7 +637,7 @@
         <div class="panel-body" id="panelBody"></div>
         <div class="panel-foot">
           <span class="note">상태·PIN·공지는 시안 동작입니다</span>
-          <a class="note" href="https://bling9540-spec.github.io/sinjeon-pos/?pin=8389" target="_blank" rel="noopener" style="font-weight:650;color:#475569">POS 열기 ↗</a>
+          <span class="note">v0.1</span>
         </div>
       </aside>
     </div>
@@ -1474,17 +1474,19 @@
 
   /* ---------------- modal ---------------- */
   var lastFocus = null;
+  var draftId = null;
 
   function planPrice(v){ return PLANS[v] ? PLANS[v].price : 0; }
+  function newId(){ return 'store-' + Date.now().toString(36); }
   function previewUrls(){
-    var name = $('#fName').value.trim();
     var pin = String($('#fPin').value || '').replace(/\D/g, '');
-    var slug = name ? 'new-' + name.replace(/\s+/g, '').slice(0, 6) : 'new-store';
+    var slug = draftId || newId();
     $('#pvOrder').textContent = BASE + '/sinjeon-order/?store=' + slug;
     $('#pvPos').textContent = BASE + '/sinjeon-pos/?store=' + slug + '&pin=' + (pin || '0000');
   }
   function openModal(){
     lastFocus = document.activeElement;
+    draftId = newId();
     $('#modal').hidden = false;
     $('#addForm').reset();
     $('#fName').value = '';
@@ -1513,7 +1515,7 @@
     var dup = S.stores.some(function(s){ return s.name.replace(/\s+/g,'') === name.replace(/\s+/g,''); });
     if (dup){ $('#formErr').textContent = '같은 이름의 매장이 이미 있습니다.'; $('#fName').focus(); return; }
 
-    var id = 'store-' + Date.now().toString(36);
+    var id = draftId || newId();
     var maxNo = S.stores.reduce(function(a,s){ return Math.max(a, Number(s.no) || 0); }, 0);
     var storeNew = {
       id: id, no: maxNo + 1, name: name, cat: cat, tel: tel || '—',
@@ -1535,6 +1537,7 @@
     $$('.chipbtn').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-filter') === 'all')); });
     persist();
     renderAll();
+    draftId = null;
     closeModal();
     toast(name + ' 등록 완료 · 전용 주소가 발급됐어요');
     var panel = $('#panel');
@@ -1575,6 +1578,10 @@
       renderTable();
       renderDetail();
       drawQr();
+      if (window.innerWidth < 1040){
+        var p = $('#panel');
+        if (p) p.scrollIntoView({ behavior:'smooth', block:'start' });
+      }
     });
     $('#storeRows').addEventListener('keydown', function(e){
       if (e.key !== 'Enter' && e.key !== ' ') return;
