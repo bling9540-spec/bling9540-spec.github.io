@@ -220,7 +220,7 @@
   .bar-name{font-size:11.5px;font-weight:600;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .bar-track{height:9px;border-radius:99px;background:#F1F5F9;overflow:hidden}
   .bar-fill{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2563EB,#60A5FA);min-width:3px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
-  .bar-fill.demo{background:repeating-linear-gradient(135deg,#CBD5E1 0 5px,#E7EDF6 5px 10px)}
+  .bar-fill.demo{background:repeating-linear-gradient(135deg,#94A3B8 0 5px,#D7E0EC 5px 10px)}
   .bar-val{font-size:11.5px;font-weight:700;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
   .feed{max-height:236px;overflow:auto}
   .feed-row{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line-2)}
@@ -1170,7 +1170,7 @@
     var box = $('#bars');
     var list = S.stores.slice().sort(function(a,b){ return b.stats.revenue - a.stats.revenue; });
     var max = list.reduce(function(a,s){ return Math.max(a, s.stats.revenue || 0); }, 0) || 1;
-    $('#chartSub').textContent = list.length ? '상위 ' + Math.min(list.length, 4) + '곳 · 오늘' : '—';
+    $('#chartSub').textContent = list.length ? '상위 ' + Math.min(list.length, 4) + '곳 · 빗금 = 샘플' : '—';
     box.innerHTML = list.slice(0, 4).map(function(s){
       var pct = Math.max(2, Math.round((s.stats.revenue || 0) / max * 100));
       return '<div class="bar-row" title="' + esc(s.name) + ' · ' + won(s.stats.revenue) + '">' +
@@ -1263,16 +1263,6 @@
         '<div class="row" style="margin-top:6px"><span class="k">마지막 주문</span><span class="v">' + (s.stats.lastAt ? hhmm(s.stats.lastAt) : '—') + '</span></div>' +
       '</section>' +
 
-      /* 구독 */
-      '<section class="sec">' +
-        '<div class="sec-h"><h3>구독 · 정산</h3><span class="hint">' + esc(s.since || '') + ' 입점</span></div>' +
-        '<div class="row"><span class="k">플랜</span><span class="v">' + esc(PLANS[s.plan] ? PLANS[s.plan].label : s.plan) + '</span></div>' +
-        '<div class="row"><span class="k">월 이용료</span><span class="v">' + (s.monthly ? won(s.monthly) : '0원 (무료)') + '</span></div>' +
-        '<div class="row"><span class="k">결제 상태</span><span class="v">' + billingChip + '</span></div>' +
-        '<div class="row"><span class="k">다음 결제일</span><span class="v">' + esc(s.nextBilling || '—') + '</span></div>' +
-        (s.billing === 'unpaid' ? '<div class="locked-note" style="margin-top:7px">미납 상태입니다. ① 입금 확인 후 정상 전환, ② 미납이 길어지면 일시정지 유지 — 둘 중 하나를 고르시면 됩니다.</div>' : '') +
-      '</section>' +
-
       /* QR */
       '<section class="sec">' +
         '<div class="sec-h"><h3>손님 QR 주문</h3><span class="hint">' + (s.sample ? '시안 주소' : '실주소') + '</span></div>' +
@@ -1307,6 +1297,16 @@
           '<button class="mini-btn" type="button" data-act="pin-save" style="height:32px">변경</button></div>' +
         '</div>' +
         '<div class="qr-actions" style="margin-top:7px"><button class="mini-btn" type="button" data-act="open-pos">POS 화면 열기 ↗</button></div>' +
+      '</section>' +
+
+      /* 구독 */
+      '<section class="sec">' +
+        '<div class="sec-h"><h3>구독 · 정산</h3><span class="hint">' + esc(s.since || '') + ' 입점</span></div>' +
+        '<div class="row"><span class="k">플랜</span><span class="v">' + esc(PLANS[s.plan] ? PLANS[s.plan].label : s.plan) + '</span></div>' +
+        '<div class="row"><span class="k">월 이용료</span><span class="v">' + (s.monthly ? won(s.monthly) : '0원 (무료)') + '</span></div>' +
+        '<div class="row"><span class="k">결제 상태</span><span class="v">' + billingChip + '</span></div>' +
+        '<div class="row"><span class="k">다음 결제일</span><span class="v">' + esc(s.nextBilling || '—') + '</span></div>' +
+        (s.billing === 'unpaid' ? '<div class="locked-note" style="margin-top:7px">미납 상태입니다. ① 입금 확인 후 정상 전환, ② 미납이 길어지면 일시정지 유지 — 둘 중 하나를 고르시면 됩니다.</div>' : '') +
       '</section>' +
 
       /* PG */
