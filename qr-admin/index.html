@@ -810,6 +810,7 @@
     orders: [],
     connected: false,
     lastSync: null,
+    ordersReady: false,
     notices: [],
     noticeDraft: ''
   };
@@ -1005,6 +1006,7 @@
 
   function applyOrders(val){
     S.orders = normalizeOrders(val);
+    S.ordersReady = true;
     var key = dateKey();
     var today = S.orders.filter(function(o){
       if (o.status === 'canceled') return false;
@@ -1055,6 +1057,7 @@
         applyOrders(snap.val());
       }, function(){
         S.connected = false;
+        S.ordersReady = true;
         updateLive();
       });
     }catch(e){
@@ -1091,7 +1094,7 @@
     $('#kpiRevSub').innerHTML =
       '<span class="chip">' + orders + '건</span>' +
       '<span class="chip">객단가 ' + (orders ? won(Math.round(revenue / orders)) : '0원') + '</span>' +
-      (live ? '<span title="1호점 Firebase 실시간 집계">1호점 ' + liveOrders + '건 · ' + won(liveRevenue) + '</span>' : '') +
+      (live ? '<span title="1호점 Firebase 실시간 집계">1호점 ' + (S.ordersReady ? liveOrders + '건 · ' + won(liveRevenue) : '불러오는 중') + '</span>' : '') +
       (sampleStores ? '<span title="시연용 샘플 매장 값이 합계에 포함되어 있습니다">샘플 ' + sampleStores + '곳 포함</span>' : '');
 
     $('#kpiMrr').textContent = won(mrr);
@@ -1130,7 +1133,13 @@
     tb.innerHTML = rows.map(function(s){
       var active = s.status === 'active';
       var demo = s.demoStats ? ' title="시연용 샘플 값입니다"' : '';
-      return '<tr data-id="' + esc(s.id) + '" class="' + (S.selected === s.id ? 'is-active' : '') + '" tabindex="0" aria-label="' + esc(s.name) + ' 상세 보기">' +
+      var pending = s.live && !S.ordersReady;
+    var oTxt = pending ? '—' : num(s.stats.orders);
+    var rTxt = pending ? '—' : num(s.stats.revenue);
+    var rSub = pending ? '불러오는 중'
+      : (s.demoStats ? '시연용'
+      : (s.stats.lastAt ? '최근 ' + hhmm(s.stats.lastAt) : '오늘 주문 없음'));
+    return '<tr data-id="' + esc(s.id) + '" class="' + (S.selected === s.id ? 'is-active' : '') + '" tabindex="0" aria-label="' + esc(s.name) + ' 상세 보기">' +
         '<td>' +
           '<div class="cell-store">' +
             '<div class="s-avatar" style="--a:' + s.color[0] + ';--b:' + s.color[1] + '" aria-hidden="true">' + esc(s.initial || s.name.slice(0,1)) + '</div>' +
@@ -1144,9 +1153,9 @@
           '</div>' +
         '</td>' +
         '<td><span class="badge ' + (active ? 'active' : 'paused') + '"><i></i>' + (active ? '운영중' : '일시정지') + '</span></td>' +
-        '<td class="r"' + demo + '><span class="td-strong num">' + num(s.stats.orders) + '</span><span class="td-unit">건</span></td>' +
-        '<td class="r"' + demo + '><span class="td-strong num">' + num(s.stats.revenue) + '</span><span class="td-unit">원</span>' +
-          (s.demoStats ? '<span class="td-sub">시연용</span>' : '<span class="td-sub">' + (s.stats.lastAt ? '최근 ' + hhmm(s.stats.lastAt) : '오늘 주문 없음') + '</span>') +
+        '<td class="r"' + demo + '><span class="td-strong num">' + oTxt + '</span>' + (pending ? '' : '<span class="td-unit">건</span>') + '</td>' +
+        '<td class="r"' + demo + '><span class="td-strong num">' + rTxt + '</span>' + (pending ? '' : '<span class="td-unit">원</span>') +
+          '<span class="td-sub">' + rSub + '</span>' +
         '</td>' +
         '<td><span class="td-strong num">' + (s.monthly ? num(s.monthly) : '0') + '</span><span class="td-unit">원</span>' +
           '<span class="td-sub">' + esc(s.billingLabel || PLANS[s.plan].label) + '</span></td>' +
@@ -1190,7 +1199,7 @@
     }).slice(0, 7);
     if (!list.length){
       box.innerHTML = '<div class="empty">' +
-        (S.connected ? '오늘 아직 주문이 없습니다.' : '실시간 연결을 기다리는 중입니다.') +
+        (!S.ordersReady ? '주문을 불러오는 중…' : (S.connected ? '오늘 아직 주문이 없습니다.' : '실시간 연결을 기다리는 중입니다.')) +
         '</div>';
       return;
     }
@@ -1222,6 +1231,7 @@
     if (!s){ head.innerHTML = ''; body.innerHTML = '<div class="empty">매장을 선택해 주세요.</div>'; return; }
 
     var active = s.status === 'active';
+    var pending = s.live && !S.ordersReady;
     var aov = s.stats.orders ? Math.round(s.stats.revenue / s.stats.orders) : 0;
     var billingChip = s.billing === 'unpaid'
       ? '<span class="st" style="background:#FEF2F2;color:#B91C1C">미납</span>'
@@ -1255,10 +1265,10 @@
       '<section class="sec">' +
         '<div class="sec-h"><h3>오늘 실적</h3><span class="hint">' + (s.demoStats ? '시연용' : '실시간') + '</span></div>' +
         '<div class="metrics">' +
-          metric('주문', num(s.stats.orders), '건') +
-          metric('매출', num(s.stats.revenue), '원') +
-          metric('객단가', num(aov), '원') +
-          metric('신규 접수', num(s.stats.fresh || 0), '건') +
+          metric('주문', pending ? '—' : num(s.stats.orders), pending ? '' : '건') +
+          metric('매출', pending ? '—' : num(s.stats.revenue), pending ? '' : '원') +
+          metric('객단가', pending ? '—' : num(aov), pending ? '' : '원') +
+          metric('신규 접수', pending ? '—' : num(s.stats.fresh || 0), pending ? '' : '건') +
         '</div>' +
         '<div class="row" style="margin-top:6px"><span class="k">마지막 주문</span><span class="v">' + (s.stats.lastAt ? hhmm(s.stats.lastAt) : '—') + '</span></div>' +
       '</section>' +
