@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>신전떡볶이 QR 주문</title>
+<meta name="robots" content="noindex,nofollow">
 <style>
   :root{
     color-scheme:light dark;
@@ -1447,7 +1448,7 @@ var DATA_GROUPS = {"taste":{"id":"taste","name":"맛 선택","required":true,"ma
         }
       }
       b.innerHTML = list.map(ticketHTML).join('') +
-        '<p class="my-foot">매장에서 상태를 바꾸면 새로고침할 때 반영돼요.</p>';
+        '<p class="my-foot">매장에서 상태를 바꾸면 바로(실시간으로) 반영됩니다.</p>';
       if (showToast) toast('진행 상황을 새로 불러왔어요.');
     }).catch(function(){
       var b = $('#myBody');

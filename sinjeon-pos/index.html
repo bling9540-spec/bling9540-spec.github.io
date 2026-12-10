@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <title>신전떡볶이 사장님 POS</title>
+<meta name="robots" content="noindex,nofollow">
 <style>
   :root{
     color-scheme:dark;
@@ -1177,6 +1178,7 @@ var POS_PIN = '8389';
   }
 
   function initGate(){
+    paintSound();
     var saved = '';
     try { saved = localStorage.getItem(GATE_KEY) || ''; } catch (e) {}
     var qp = '';
