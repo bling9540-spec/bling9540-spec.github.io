@@ -1198,11 +1198,11 @@ var POS_MENU = [{"id":"tt_normal","name":"떡볶이","price":5000,"cat":"추천�
       '<div class="alk">' + a.rows.map(function(r){
         return '<div class="alk-row ' + (r.sent ? 'sent' : 'next') + '">' +
                  '<span class="dot"></span><span class="t">' + esc(r.t) + '</span>' +
-                 '<span class="f">' + (r.sent ? r.per + '원 발송' : '대기') + '</span></div>';
+                 '<span class="f">' + (r.sent ? r.fee + '원 발송' : '대기') + '</span></div>';
       }).join('') +
       '</div>' +
       '<div class="alk-total"><span>알림톡 차감 (' + a.count + '건)</span><b>' + won(a.total) + '</b></div>' +
-      '<p class="tk-note">주문 1건당 최대 ' + a.cap + '원(5건)까지 파급됩니다. 실제 발송 연동 전까지는 예상 내역만 보여줍니다.</p>' +
+      '<p class="tk-note">주문 1건당 최대 ' + a.cap + '원(5건)까지 과금됩니다. 실제 발송 연동 전까지는 예상 내역만 보여줍니다.</p>' +
     '</section>';
   }
 
