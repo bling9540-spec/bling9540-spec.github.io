@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bling9540-spec.github.io/sitemap.xml
+Sitemap: https://bling9540-spec.github.io/planbnb-global/sitemap.xml
