@@ -260,6 +260,8 @@
   .metric .k{font-size:10.5px;color:var(--muted);font-weight:600}
   .metric .v{font-size:16px;font-weight:750;color:var(--ink);letter-spacing:-.02em;margin-top:2px;font-variant-numeric:tabular-nums}
   .metric .v small{font-size:10.5px;font-weight:600;color:var(--soft);margin-left:2px}
+  .rev-total td{background:#F8FAFC;font-weight:800}
+  .rev-total td:first-child{font-weight:700;color:#475569}
   .switch-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 0}
   .switch-info b{display:block;font-size:13px;font-weight:700;color:var(--ink)}
   .switch-info span{font-size:11px;color:var(--muted)}
@@ -629,6 +631,35 @@
           </section>
         </div>
 
+        <!-- 플랫폼 수익 · 정산 관제 -->
+        <section class="card" aria-labelledby="revTitle" style="margin-top:16px">
+          <div class="card-head">
+            <h2 id="revTitle">플랫폼 수익 · 정산 관제
+              <span class="sub" id="revSub">오늘 · 취소 제외</span>
+            </h2>
+            <span class="sub" title="플랫폼 수수료 − PG 원가 = 순마진">수수료 − PG원가 = 순마진</span>
+          </div>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>매장</th>
+                  <th class="r">PG 거래액</th>
+                  <th class="r">플랫폼 수수료</th>
+                  <th class="r">PG 원가</th>
+                  <th class="r">순마진</th>
+                  <th class="r">알림톡</th>
+                  <th class="r">가맹점 정산액</th>
+                </tr>
+              </thead>
+              <tbody id="revRows"></tbody>
+            </table>
+          </div>
+          <div class="locked-note" style="margin:10px 14px 0">
+            거래액은 취소 제외 실매출 기준입니다. 순마진 = (거래액 × 수수료율) − (거래액 × PG원가율), 가맹점 정산액 = 거래액 − 플랫폼 수수료 − 알림톡 차감.
+          </div>
+        </section>
+
       </div>
 
       <!-- 상세 패널 -->
@@ -808,6 +839,7 @@
     filter: 'all',
     q: '',
     orders: [],
+    config: {},
     connected: false,
     lastSync: null,
     ordersReady: false,
@@ -852,7 +884,9 @@
   function persist(){
     var overrides = {};
     S.stores.forEach(function(s){
-      overrides[s.id] = { status:s.status, pin:s.pin, pgMid:s.pgMid || '', pgKey:'' };
+      overrides[s.id] = { status:s.status, pin:s.pin, pgMid:s.pgMid || '', pgKey:'',
+                          feeRate:(s.feeRate == null ? null : s.feeRate),
+                          pgRate:(s.pgRate == null ? null : s.pgRate) };
     });
     var custom = S.stores.filter(function(s){ return s.custom; });
     try{
@@ -884,6 +918,8 @@
       if (o.status === 'active' || o.status === 'paused') s.status = o.status;
       if (o.pin) s.pin = String(o.pin);
       if (o.pgMid) s.pgMid = String(o.pgMid);
+      if (o.feeRate != null && isFinite(Number(o.feeRate))) s.feeRate = Number(o.feeRate);
+      if (o.pgRate != null && isFinite(Number(o.pgRate))) s.pgRate = Number(o.pgRate);
     });
 
     if (Array.isArray(data.notices)) S.notices = data.notices.slice(0, MAX_NOTICES);
@@ -980,6 +1016,8 @@
     return Object.keys(val).map(function(k){
       var o = val[k];
       if (!o || typeof o !== 'object') return null;
+      if (o.kind === 'config') return null;            /* 설정 레코드 제외 */
+      if (String(o.id || k).charAt(0) === '_') return null;
       var items = [];
       if (Array.isArray(o.items)) items = o.items.filter(Boolean);
       else if (o.items && typeof o.items === 'object') items = Object.keys(o.items).map(function(x){ return o.items[x]; }).filter(Boolean);
@@ -1017,6 +1055,54 @@
     first.stats.revenue = today.reduce(function(a,o){ return a + (o.total || 0); }, 0);
     first.stats.fresh = today.filter(function(o){ return o.status === 'new'; }).length;
     first.stats.lastAt = today.length ? today[0].createdAt : null;
+  }
+
+  /* ---------------- 수수료 · 정산 계산 ---------------- */
+  function numOr(v, d){ var n = Number(v); return (v === null || v === undefined || v === '' || !isFinite(n)) ? d : n; }
+
+  /* RTDB 설정 키는 매장 ID의 하이픈을 밑줄로 (sinjeon-ansan → sinjeon_ansan) */
+  function cfgKey(id){ return String(id || '').replace(/-/g, '_'); }
+
+  function cfgOf(id){
+    var s = store(id) || {};
+    var c = (S.config && (S.config[cfgKey(id)] || S.config[id])) || {};
+    return {
+      feeRate: numOr(c.feeRate, numOr(s.feeRate, 3.3)),
+      pgRate: numOr(c.pgRate, numOr(s.pgRate, 2.0)),
+      alimtalkFee: numOr(c.alimtalkFee, 50),
+      status: c.status || 'open',
+      minOrder: numOr(c.minOrder, 0),
+      deliveryFee: numOr(c.deliveryFee, 0),
+      freeDeliveryOver: numOr(c.freeDeliveryOver, 0),
+      soldoutCount: (c.soldout && typeof c.soldout === 'object')
+        ? Object.keys(c.soldout).filter(function(k){ return c.soldout[k]; }).length : 0,
+      updatedAt: c.updatedAt || null
+    };
+  }
+
+  function marginFor(s){
+    if (!s) return null;
+    var c = cfgOf(s.id);
+    var gross = 0, count = 0, canceled = 0;
+    if (s.live){
+      var key = dateKey();
+      var today = S.orders.filter(function(o){
+        if (o.ymd) return o.ymd === key;
+        return o.createdAt ? dateKey(new Date(o.createdAt)) === key : false;
+      });
+      var valid = today.filter(function(o){ return o.status !== 'canceled'; });
+      gross = valid.reduce(function(a, o){ return a + (o.total || 0); }, 0);
+      count = valid.length;
+      canceled = today.length - valid.length;
+    } else {
+      gross = Number(s.stats && s.stats.revenue) || 0;
+      count = Number(s.stats && s.stats.orders) || 0;
+    }
+    var fee = Math.round(gross * c.feeRate / 100);
+    var pgCost = Math.round(gross * c.pgRate / 100);
+    var alim = count * c.alimtalkFee;
+    return { gross: gross, count: count, canceled: canceled, fee: fee, pgCost: pgCost,
+             margin: fee - pgCost, alim: alim, payout: gross - fee - alim, cfg: c };
   }
 
   function applyOrders(val){
@@ -1063,6 +1149,10 @@
         S.ordersReady = true;
         updateLive();
       });
+      db.ref('orders/_config/stores').on('value', function(snap){
+        S.config = snap.val() || {};
+        renderAll();
+      }, function(){});
     }catch(e){
       S.connected = false;
       updateLive();
@@ -1223,6 +1313,84 @@
     }).join('');
   }
 
+  /* ---------------- render: 플랫폼 수익 · 정산 ---------------- */
+  function renderRevenue(){
+    var tb = $('#revRows');
+    if (!tb) return;
+    var sum = { gross: 0, fee: 0, pgCost: 0, margin: 0, alim: 0, payout: 0 };
+    var rows = S.stores.map(function(s){
+      var m = marginFor(s);
+      var pending = s.live && !S.ordersReady;
+      var demo = s.demoStats ? ' title="시연용 샘플 값"' : '';
+      ['gross','fee','pgCost','margin','alim','payout'].forEach(function(k){ sum[k] += m[k]; });
+      var neg = m.margin < 0;
+      return '<tr data-id="' + esc(s.id) + '"' + demo + ' class="' + (S.selected === s.id ? 'is-active' : '') + '">' +
+        '<td>' +
+          '<div class="cell-store">' +
+            '<div class="s-avatar" style="--a:' + s.color[0] + ';--b:' + s.color[1] + '" aria-hidden="true">' + esc(s.initial || s.name.slice(0,1)) + '</div>' +
+            '<div style="min-width:0">' +
+              '<div class="s-name">' + esc(s.name) +
+                (s.live ? '<span class="badge live"><i></i>LIVE</span>' : '') +
+                (s.sample ? '<span class="badge sample">샘플</span>' : '') + '</div>' +
+              '<div class="s-sub">' + m.cfg.feeRate + '% 수수료 · PG ' + m.cfg.pgRate + '% · ' + m.count + '건</div>' +
+            '</div>' +
+          '</div>' +
+        '</td>' +
+        '<td class="r"><span class="td-strong num">' + (pending ? '—' : num(m.gross)) + '</span><span class="td-unit">원</span></td>' +
+        '<td class="r"><span class="td-strong num">' + (pending ? '—' : num(m.fee)) + '</span><span class="td-unit">원</span></td>' +
+        '<td class="r"><span class="td-strong num">' + (pending ? '—' : num(m.pgCost)) + '</span><span class="td-unit">원</span></td>' +
+        '<td class="r"><span class="td-strong num"' + (neg ? ' style="color:#B91C1C"' : ' style="color:#047857"') + '>' +
+          (pending ? '—' : num(m.margin)) + '</span><span class="td-unit">원</span></td>' +
+        '<td class="r"><span class="td-strong num">' + (pending ? '—' : num(m.alim)) + '</span><span class="td-unit">원</span></td>' +
+        '<td class="r"><span class="td-strong num">' + (pending ? '—' : num(m.payout)) + '</span><span class="td-unit">원</span></td>' +
+      '</tr>';
+    }).join('');
+
+    tb.innerHTML = rows +
+      '<tr class="rev-total">' +
+        '<td>합계 (' + S.stores.length + '곳)</td>' +
+        '<td class="r"><span class="td-strong num">' + num(sum.gross) + '</span><span class="td-unit">원</span></td>' +
+        '<td class="r"><span class="td-strong num">' + num(sum.fee) + '</span><span class="td-unit">원</span></td>' +
+        '<td class="r"><span class="td-strong num">' + num(sum.pgCost) + '</span><span class="td-unit">원</span></td>' +
+        '<td class="r"><span class="td-strong num" style="color:#047857">' + num(sum.margin) + '</span><span class="td-unit">원</span></td>' +
+        '<td class="r"><span class="td-strong num">' + num(sum.alim) + '</span><span class="td-unit">원</span></td>' +
+        '<td class="r"><span class="td-strong num">' + num(sum.payout) + '</span><span class="td-unit">원</span></td>' +
+      '</tr>';
+    $('#revSub').textContent = todayLabel() + ' · 취소 제외 · ' + (S.ordersReady ? '실시간' : '불러오는 중');
+  }
+
+  /* ---------------- 수익 · 정산 상세 섹션 ---------------- */
+  function revSectionHTML(s){
+    var m = marginFor(s);
+    var pending = s.live && !S.ordersReady;
+    function v(n){ return pending ? '—' : num(n); }
+    return '<section class="sec">' +
+      '<div class="sec-h"><h3>수익 · 정산</h3><span class="hint">' + (s.live ? '오늘 · 실시간' : '시연용') + '</span></div>' +
+      '<div class="metrics">' +
+        metric('PG 거래액', v(m.gross), '원') +
+        metric('플랫폼 수수료 ' + m.cfg.feeRate + '%', v(m.fee), '원') +
+        metric('PG 원가 ' + m.cfg.pgRate + '%', v(m.pgCost), '원') +
+        metric('플랫폼 순마진', v(m.margin), '원') +
+      '</div>' +
+      '<div class="row" style="margin-top:6px"><span class="k">유효 주문 / 취소</span><span class="v">' +
+        (pending ? '—' : m.count + '건 / ' + m.canceled + '건') + '</span></div>' +
+      '<div class="row"><span class="k">알림톡 차감</span><span class="v">' +
+        (pending ? '—' : won(m.alim) + ' (' + m.count + '건 × ' + m.cfg.alimtalkFee + '원)') + '</span></div>' +
+      '<div class="row"><span class="k">가맹점 지급 정산액</span><span class="v"><b>' +
+        (pending ? '—' : won(m.payout)) + '</b></span></div>' +
+      '<div class="field"><label for="feeRate">플랫폼 수수료율 (%)</label>' +
+        '<div class="inline"><input class="input mono" id="feeRate" inputmode="decimal" value="' + m.cfg.feeRate + '">' +
+        '<span style="font-size:10.5px;color:#64748B;white-space:nowrap">가맹점 부담</span></div></div>' +
+      '<div class="field"><label for="pgRate">PG 원가율 (%)</label>' +
+        '<div class="inline"><input class="input mono" id="pgRate" inputmode="decimal" value="' + m.cfg.pgRate + '">' +
+        '<span style="font-size:10.5px;color:#64748B;white-space:nowrap">플랫폼 부담</span></div></div>' +
+      '<div class="qr-actions" style="margin-top:7px"><button class="mini-btn accent" type="button" data-act="fee-save">수수료율 저장</button></div>' +
+      (s.live
+        ? '<div class="notice-note">1호점은 저장하면 RTDB(/orders/_config)에 기록되어 POS 정산 탭과 바로 동기화됩니다. 알림톡 단가 ' + m.cfg.alimtalkFee + '원은 유지됩니다.</div>'
+        : '<div class="notice-note">샘플 매장의 수수료율은 이 브라우저에만 저장됩니다.</div>') +
+    '</section>';
+  }
+
   /* ---------------- render: detail ---------------- */
   function metric(label, value, unit){
     return '<div class="metric"><div class="k">' + label + '</div><div class="v">' + value + (unit ? '<small>' + unit + '</small>' : '') + '</div></div>';
@@ -1322,6 +1490,9 @@
         '<div class="row"><span class="k">다음 결제일</span><span class="v">' + esc(s.nextBilling || '—') + '</span></div>' +
         (s.billing === 'unpaid' ? '<div class="locked-note" style="margin-top:7px">미납 상태입니다. ① 입금 확인 후 정상 전환, ② 미납이 길어지면 일시정지 유지 — 둘 중 하나를 고르시면 됩니다.</div>' : '') +
       '</section>' +
+
+      /* 수익 · 정산 */
+      revSectionHTML(s) +
 
       /* PG */
       '<section class="sec">' +
@@ -1451,6 +1622,55 @@
     toast('POS PIN을 ' + v + '로 바꿨어요 (시안)');
   }
 
+  function saveFees(id){
+    var s = store(id);
+    if (!s) return;
+    var fr = parseFloat(String((($('#feeRate') || {}).value) || '').replace(/[^0-9.]/g, ''));
+    var pr = parseFloat(String((($('#pgRate') || {}).value) || '').replace(/[^0-9.]/g, ''));
+    if (!isFinite(fr) || fr < 0 || fr > 20){ toast('수수료율은 0~20% 사이로 입력해 주세요.', true); return; }
+    if (!isFinite(pr) || pr < 0 || pr > 20){ toast('PG 원가율은 0~20% 사이로 입력해 주세요.', true); return; }
+
+    if (!s.live){
+      s.feeRate = fr; s.pgRate = pr;
+      persist();
+      renderAll();
+      toast('수수료율 ' + fr + '% · PG ' + pr + '%로 저장했어요 (이 브라우저)');
+      return;
+    }
+
+    if (typeof firebase === 'undefined' || !firebase.database){
+      toast('실시간 연결이 없어 저장할 수 없어요.', true);
+      return;
+    }
+    var db = firebase.database();
+    var key = cfgKey(id);
+    db.ref('orders/_config').once('value').then(function(snap){
+      var cur = snap.val() || {};
+      var stores = {};
+      Object.keys(cur.stores || {}).forEach(function(k){ stores[k] = cur.stores[k]; });
+      var t = {};
+      Object.keys(stores[key] || {}).forEach(function(k){ t[k] = stores[key][k]; });
+      t.feeRate = fr;
+      t.pgRate = pr;
+      t.name = t.name || s.name;
+      t.updatedAt = new Date().toISOString();
+      stores[key] = t;
+      var now = new Date().toISOString();
+      return db.ref('orders/_config').set({
+        id: '_config', seq: 0, no: '0000', ymd: dateKey(),
+        createdAt: cur.createdAt || now, updatedAt: now,
+        type: 'takeout', addr: '', addrDetail: '', phone: '', memo: '',
+        items: [{ id: '_cfg', name: '(설정)', price: 0, qty: 0 }],
+        total: 0, pay: { method: 'onsite', prepaid: false, onsite: 'card' },
+        status: 'canceled', kind: 'config', stores: stores
+      });
+    }).then(function(){
+      toast('수수료율 ' + fr + '% · PG ' + pr + '% 저장 — POS 정산 탭과 동기화됩니다');
+    }).catch(function(){
+      toast('저장하지 못했어요. 잠시 후 다시 시도해 주세요.', true);
+    });
+  }
+
   function sendNotice(id){
     var s = store(id);
     var ta = $('#noticeText');
@@ -1481,6 +1701,7 @@
     renderTable();
     renderChart();
     renderFeed();
+    renderRevenue();
     renderDetail();
     drawQr();
     $('#todayTag').textContent = todayLabel();
@@ -1604,8 +1825,23 @@
       e.preventDefault();
       S.selected = tr.getAttribute('data-id');
       renderTable();
+      renderRevenue();
       renderDetail();
       drawQr();
+    });
+
+    $('#revRows').addEventListener('click', function(e){
+      var tr = e.target.closest('tr[data-id]');
+      if (!tr) return;
+      S.selected = tr.getAttribute('data-id');
+      renderTable();
+      renderRevenue();
+      renderDetail();
+      drawQr();
+      if (window.innerWidth < 1040){
+        var p = $('#panel');
+        if (p) p.scrollIntoView({ behavior:'smooth', block:'start' });
+      }
     });
 
     $$('.chipbtn').forEach(function(b){
@@ -1644,6 +1880,7 @@
       else if (act === 'open-order'){ openStoreLink('order', s.id); }
       else if (act === 'open-pos'){ openStoreLink('pos', s.id); }
       else if (act === 'notice'){ sendNotice(s.id); }
+      else if (act === 'fee-save'){ saveFees(s.id); }
     });
     $('#panel').addEventListener('input', function(e){
       if (e.target && e.target.id === 'noticeText') S.noticeDraft = e.target.value;

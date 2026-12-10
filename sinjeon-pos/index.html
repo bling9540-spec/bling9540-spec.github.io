@@ -378,6 +378,91 @@
   .gate-err{margin:9px 0 0;font-size:11.5px;font-weight:700;color:#FF9C90}
   .gate-note{margin:12px 0 0;font-size:10.5px;color:var(--ink-3);line-height:1.55}
 
+  /* ---------- 탭 ---------- */
+  .tabs{display:flex;gap:4px;margin-top:12px;background:var(--panel);border:1px solid var(--line-soft);border-radius:13px;padding:4px}
+  .tabs button{flex:1;border:0;background:transparent;color:var(--ink-2);border-radius:10px;padding:10px 4px;font:700 12.5px var(--read);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+  .hdr-status{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 11px;
+    font:700 11px var(--read);color:var(--ink-2);display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+  .hdr-status i{width:7px;height:7px;border-radius:999px;background:var(--green);display:block}
+  @media (max-width:520px){
+    #refreshBtn span:last-child{display:none}
+    .hdr-status{padding:7px 9px;font-size:10.5px}
+  }
+  .hdr-status.break{color:var(--amber);border-color:rgba(245,178,62,.45)}
+  .hdr-status.break i{background:var(--amber)}
+  .hdr-status.closed{color:var(--ink-3)}
+  .hdr-status.closed i{background:var(--ink-3)}
+
+  /* ---------- 일별 통계 & 정산 ---------- */
+  .daybar{display:flex;align-items:center;gap:7px;margin-top:14px;flex-wrap:wrap}
+  .daybar b{font:700 14px var(--mono)}
+  .daybar .nav{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink);display:grid;place-items:center;font-size:13px}
+  .daybar .today{margin-left:auto;border:1px solid var(--line);background:var(--panel);color:var(--ink-2);border-radius:9px;padding:8px 12px;font:700 11.5px var(--read)}
+  .scards{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+  @media (min-width:640px){ .scards{grid-template-columns:repeat(4,1fr)} }
+  .sc{background:var(--panel);border:1px solid var(--line-soft);border-radius:13px;padding:11px 12px}
+  .sc span{display:block;font:600 10.5px var(--read);color:var(--ink-3)}
+  .sc b{display:block;font:700 18px var(--mono);margin-top:3px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+  .sc b em{font-style:normal;font-size:11px;font-weight:600;color:var(--ink-3);margin-left:2px}
+  .sc.rev b{color:var(--green)}
+  .calc{margin-top:12px;background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;padding:13px 14px}
+  .calc h3{font:700 13.5px var(--read);margin-bottom:9px}
+  .calc .row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--ink-2);padding:4px 0}
+  .calc .row b{font:600 13px var(--mono);color:var(--ink)}
+  .calc .row b.minus{color:#FF9C90}
+  .calc .row.total{border-top:1px dashed var(--line);margin-top:7px;padding-top:9px;color:var(--ink);font-weight:700}
+  .calc .row.total b{font:700 17px var(--mono);color:var(--green)}
+  .calc .note{margin:9px 0 0;font-size:10.5px;color:var(--ink-3);line-height:1.55}
+  .dlist{margin-top:14px;overflow-x:auto}
+  .dlist h3{font:700 13.5px var(--read);margin-bottom:8px;color:var(--ink-2)}
+  .dtable{width:100%;border-collapse:collapse;font-size:12px;min-width:520px}
+  .dtable th{text-align:left;font:600 10.5px var(--read);color:var(--ink-3);padding:7px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+  .dtable td{padding:9px 6px;border-bottom:1px solid var(--line-soft);font-family:var(--mono);white-space:nowrap}
+  .dtable .r{text-align:right}
+  .dtable tr.sel td{background:rgba(62,213,152,.07)}
+  .dtable tr{cursor:pointer}
+
+  /* ---------- 매장 설정 ---------- */
+  .cfgsec{margin-top:12px;background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;padding:13px 14px}
+  .cfgsec h3{font:700 13.5px var(--read);margin-bottom:4px}
+  .cfgsec .sub{margin:0 0 10px;font-size:11px;color:var(--ink-3);line-height:1.5}
+  .statustabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .statustabs button{border:1.5px solid var(--line);background:var(--bg-2);color:var(--ink-2);border-radius:11px;padding:11px 4px;font:700 12px var(--read)}
+  .statustabs button[aria-pressed="true"]{border-color:var(--green);background:var(--green-soft);color:var(--green)}
+  .statustabs button[data-st="break"][aria-pressed="true"]{border-color:var(--amber);background:var(--amber-soft);color:var(--amber)}
+  .statustabs button[data-st="closed"][aria-pressed="true"]{border-color:var(--ink-3);background:var(--bg-2);color:var(--ink-2)}
+  .cfgfields{display:grid;gap:8px;grid-template-columns:1fr}
+  @media (min-width:600px){ .cfgfields{grid-template-columns:1fr 1fr 1fr} }
+  .cfgfield span{display:block;font:600 10.5px var(--read);color:var(--ink-3);margin-bottom:5px}
+  .cfgfield input{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:11px;padding:11px 12px;font:700 14px var(--mono)}
+  .cfgfield .hintline{display:block;font-size:10px;color:var(--ink-3);margin-top:4px;font-family:var(--read);line-height:1.45}
+  .cfgsave{margin-top:11px;width:100%;border:0;border-radius:12px;background:var(--red);color:#fff;font:700 13.5px var(--read);padding:14px;box-shadow:0 8px 20px rgba(255,75,62,.24)}
+  .soldgrid{display:grid;gap:6px}
+  .soldrow{display:flex;align-items:center;gap:9px;background:var(--bg-2);border:1px solid var(--line-soft);border-radius:10px;padding:9px 11px}
+  .soldrow .nm{flex:1;min-width:0;font:600 12.5px var(--read);word-break:keep-all}
+  .soldrow .pr{font:600 11px var(--mono);color:var(--ink-3);white-space:nowrap}
+  .tsw{flex:0 0 auto;width:46px;height:26px;border-radius:999px;border:1px solid var(--line);background:var(--bg);position:relative;padding:0}
+  .tsw i{position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:999px;background:var(--ink-3);transition:left .15s,background .15s}
+  .tsw[aria-pressed="true"]{background:rgba(255,75,62,.18);border-color:rgba(255,75,62,.6)}
+  .tsw[aria-pressed="true"] i{left:22px;background:var(--red)}
+  .soldrow.is-sold .nm{color:var(--ink-2);text-decoration:line-through;text-decoration-color:rgba(255,75,62,.5)}
+  .cfgcat{font:700 11px var(--read);letter-spacing:.06em;color:var(--ink-3);margin:12px 0 6px}
+  .cfgcat:first-child{margin-top:2px}
+  .cfgnote{margin-top:10px;font-size:10.5px;color:var(--ink-3);line-height:1.55}
+
+  /* ---------- 알림톡 발송 로그 ---------- */
+  .alk{margin-top:10px;border-top:1px dashed var(--line);padding-top:9px}
+  .alk-row{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--ink-3);padding:3px 0}
+  .alk-row .t{flex:1}
+  .alk-row .f{font:600 10.5px var(--mono);white-space:nowrap}
+  .alk-row.sent{color:var(--green)}
+  .alk-row.next{color:var(--ink)}
+  .alk-row .dot{width:6px;height:6px;border-radius:999px;background:currentColor;opacity:.75;flex:0 0 auto}
+  .alk-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:7px;padding-top:7px;border-top:1px solid var(--line-soft);font:700 12px var(--read);color:var(--ink)}
+  .alk-total b{font:700 13px var(--mono);color:var(--amber)}
+  .tk-alk{margin-top:6px;font:600 10px var(--mono);color:#8A5A0B;background:#FDF0DA;border-radius:5px;padding:3px 6px;display:inline-block}
+
   #print-port{display:none}
   #print-port .bill-page{break-after:page;page-break-after:always;break-inside:avoid;page-break-inside:avoid}
   #print-port .bill-page:last-child{break-after:auto;page-break-after:auto}
@@ -414,6 +499,7 @@
       </div>
     </div>
     <div class="hdr-right">
+      <button class="hdr-status" id="bizChip" type="button" title="매장 설정에서 바꾸기"><i></i><span id="bizChipText">영업중</span></button>
       <span class="live" id="liveDot" title="실시간 연결 확인 중">●</span>
       <span class="clock" id="clock">--:--</span>
       <button class="refresh" id="soundBtn" type="button" aria-label="새 주문 알림음"><span id="soundIc">🔔</span></button>
@@ -423,16 +509,27 @@
 </header>
 
 <div class="wrap">
-  <div class="stats">
-    <div class="stat new"><i></i><b id="cNew">0</b><span>신규</span></div>
-    <div class="stat called"><i></i><b id="cCalled">0</b><span>진행</span></div>
-    <div class="stat done"><i></i><b id="cDone">0</b><span>완료</span></div>
-    <div class="stat canceled"><i></i><b id="cCanceled">0</b><span>취소</span></div>
+  <nav class="tabs" id="tabs" aria-label="화면 전환">
+    <button type="button" data-tab="orders" aria-pressed="true">주문</button>
+    <button type="button" data-tab="settle" aria-pressed="false">일별 통계 & 정산</button>
+    <button type="button" data-tab="config" aria-pressed="false">매장 설정</button>
+  </nav>
+
+  <div id="viewOrders">
+    <div class="stats">
+      <div class="stat new"><i></i><b id="cNew">0</b><span>신규</span></div>
+      <div class="stat called"><i></i><b id="cCalled">0</b><span>진행</span></div>
+      <div class="stat done"><i></i><b id="cDone">0</b><span>완료</span></div>
+      <div class="stat canceled"><i></i><b id="cCanceled">0</b><span>취소</span></div>
+    </div>
+
+    <div class="filters" id="filters"></div>
+
+    <div id="bodyWrap"></div>
   </div>
 
-  <div class="filters" id="filters"></div>
-
-  <div id="bodyWrap"></div>
+  <div id="viewSettle" hidden></div>
+  <div id="viewConfig" hidden></div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -464,6 +561,8 @@
 var FIREBASE_CONFIG = {"apiKey":"AIzaSyAMX171n6v3laaYyUR1NKQJmj8IHc0qIkE","authDomain":"sinjeon-ansan-pos.firebaseapp.com","databaseURL":"https://sinjeon-ansan-pos-default-rtdb.asia-southeast1.firebasedatabase.app","projectId":"sinjeon-ansan-pos","storageBucket":"sinjeon-ansan-pos.firebasestorage.app","messagingSenderId":"752170020560","appId":"1:752170020560:web:69b592140840ee784078d5"};
 /* 매장 전용 화면 PIN (기본 8389 = 매장 전화 끝 4자리) */
 var POS_PIN = '8389';
+/* 품절 관리용 메뉴판 (손님 화면과 같은 44종) */
+var POS_MENU = [{"id":"tt_normal","name":"떡볶이","price":5000,"cat":"추천메뉴"},{"id":"tt_cheese","name":"치즈떡볶이","price":7000,"cat":"추천메뉴"},{"id":"tt_rose","name":"로제떡볶이","price":7000,"cat":"추천메뉴"},{"id":"tt_rose_cheese","name":"로제치즈떡볶이","price":9000,"cat":"추천메뉴"},{"id":"tt_mara_rose","name":"마라 로제 떡볶이","price":9000,"cat":"추천메뉴"},{"id":"mix_fry","name":"모듬튀김","price":6500,"cat":"추천메뉴"},{"id":"tp1","name":"신전 떡볶이 1인&베이컨40g&메추리알4&비엔나5&납작당면100g","price":12500,"cat":"신전 떡볶이 토핑 추가된 메뉴"},{"id":"tp2","name":"신전 떡볶이 1인&베이컨40g&메추리알4&비엔나5&분모자3개","price":13000,"cat":"신전 떡볶이 토핑 추가된 메뉴"},{"id":"tp3","name":"신전 떡볶이 로제 1인&베이컨40g&메추리알4&비엔나5&납작당면100g","price":14500,"cat":"신전 떡볶이 토핑 추가된 메뉴"},{"id":"tp4","name":"신전 떡볶이 로제 1인&베이컨40g&메추리알4&비엔나5&분모자3개","price":14550,"cat":"신전 떡볶이 토핑 추가된 메뉴"},{"id":"tp5","name":"신전 떡볶이 마라 로제 1인&베이컨40g&메추리알4&비엔나5&납작당면100g","price":15035,"cat":"신전 떡볶이 토핑 추가된 메뉴"},{"id":"tp6","name":"신전 떡볶이 마라 로제 1인&베이컨40g&메추리알4&비엔나5&분모자3개","price":15520,"cat":"신전 떡볶이 토핑 추가된 메뉴"},{"id":"fry_odeong","name":"튀김오뎅","price":2500,"cat":"기본메뉴"},{"id":"fry_mandu","name":"튀김만두","price":2500,"cat":"기본메뉴"},{"id":"japchae","name":"잡채말이","price":2500,"cat":"기본메뉴"},{"id":"kimmari","name":"김말이","price":2500,"cat":"기본메뉴"},{"id":"cheese_stick","name":"치즈스틱","price":3000,"cat":"기본메뉴"},{"id":"cup_tuna_salad","name":"참치샐러드컵밥 큰컵변경","price":5000,"cat":"기본메뉴"},{"id":"cup_tuna_kimchi","name":"참치김치컵밥 큰컵변경","price":5000,"cat":"기본메뉴"},{"id":"cup_sinjeon_cheese","name":"신전치즈컵밥","price":5500,"cat":"기본메뉴"},{"id":"cup_spam","name":"스팸마요컵밥","price":5000,"cat":"기본메뉴"},{"id":"cup_tuna_mayo","name":"참치마요컵밥","price":5000,"cat":"기본메뉴"},{"id":"gimbap","name":"신전김밥","price":5000,"cat":"기본메뉴"},{"id":"gimbap_cheese","name":"신전치즈김밥","price":5500,"cat":"기본메뉴"},{"id":"coolpis","name":"쿨피스 930ml 랜덤","price":2500,"cat":"기본메뉴"},{"id":"egg","name":"삶은계란(2)","price":2500,"cat":"기본메뉴"},{"id":"sweet_ball","name":"고구마 치즈볼(4개)","price":3400,"cat":"신규메뉴"},{"id":"flat_mandu","name":"납작만두","price":3000,"cat":"신규메뉴"},{"id":"cream_ball","name":"크림 치즈볼(4개)","price":3400,"cat":"신규메뉴"},{"id":"chicken_skin","name":"닭껍질 튀김100g","price":3500,"cat":"신규메뉴"},{"id":"hashbrown","name":"해쉬브라운 2개","price":3000,"cat":"신규메뉴"},{"id":"pepper_fry","name":"고추튀김 2개","price":3500,"cat":"신규메뉴"},{"id":"set1p","name":"1인세트","price":13500,"cat":"신전 1인세트"},{"id":"set1p_rose","name":"1인 로제세트메뉴","price":15500,"cat":"신전 1인세트"},{"id":"set1","name":"1 Set","price":16000,"cat":"세트메뉴"},{"id":"set2","name":"2 Set","price":16000,"cat":"기본세트메뉴"},{"id":"set3","name":"3 Set","price":21000,"cat":"기본세트메뉴"},{"id":"set4","name":"4 Set","price":25500,"cat":"기본세트메뉴"},{"id":"set5","name":"5 Set","price":17500,"cat":"기본세트메뉴"},{"id":"set6","name":"6 Set","price":19500,"cat":"기본세트메뉴"},{"id":"set7","name":"7 Set","price":25500,"cat":"기본세트메뉴"},{"id":"set8","name":"8 Set","price":29800,"cat":"기본세트메뉴"},{"id":"set_sinjeon","name":"신전 Set","price":33200,"cat":"훼미리세트메뉴"},{"id":"set_special","name":"스페셜 Set","price":40000,"cat":"훼미리세트메뉴"}];
 </script>
 <script>
 (function(){
@@ -481,7 +580,9 @@ var POS_PIN = '8389';
              addr2: '롯데프라자 2층 226~228호', tel: '031-439-8389', bizno: '861-39-00083' },
     orders: [],
     filter: 'all',
-    detailId: null
+    detailId: null,
+    tab: 'orders',
+    settleYmd: ''
   };
 
   var PAY = {
@@ -492,6 +593,110 @@ var POS_PIN = '8389';
     onsite:{ label: '만나서 결제', short: '현장결제' }
   };
   var ONSITE = { card: '카드', cash: '현금' };
+
+  /* ---------- 매장 설정 (orders/_config/stores/sinjeon_ansan) ---------- */
+  /* RTDB 보안 규칙이 /storeConfig를 막고 있어(/orders만 열려 있음),
+     설정은 /orders/_config/stores/sinjeon_ansan에 보관하고 레코드는 id가 '_'로 시작한다. */
+  var CFG_STORE = 'sinjeon_ansan';
+  var CFG = { status: 'open', minOrder: 12000, deliveryFee: 3000, freeDeliveryOver: 20000,
+              soldout: {}, feeRate: 3.3, pgRate: 2.0, alimtalkFee: 50, notice: '', updatedAt: null };
+  var STATUS_TXT = { open: '영업중', break: '브레이크타임', closed: '영업종료' };
+
+  function numOr(v, d){ var n = Number(v); return (v === null || v === undefined || v === '' || !isFinite(n)) ? d : n; }
+
+  function normCfg(v){
+    v = (v && typeof v === 'object') ? v : {};
+    var out = {
+      status: (v.status === 'break' || v.status === 'closed') ? v.status : 'open',
+      minOrder: Math.max(0, numOr(v.minOrder, 12000)),
+      deliveryFee: Math.max(0, numOr(v.deliveryFee, 3000)),
+      freeDeliveryOver: Math.max(0, numOr(v.freeDeliveryOver, 20000)),
+      soldout: {},
+      feeRate: Math.max(0, numOr(v.feeRate, 3.3)),
+      pgRate: Math.max(0, numOr(v.pgRate, 2.0)),
+      alimtalkFee: Math.max(0, numOr(v.alimtalkFee, 50)),
+      notice: String(v.notice || ''),
+      updatedAt: v.updatedAt || null
+    };
+    if (v.soldout && typeof v.soldout === 'object'){
+      Object.keys(v.soldout).forEach(function(k){ if (v.soldout[k]) out.soldout[k] = true; });
+    }
+    return out;
+  }
+
+  function kstYmd(d){
+    if (!d) return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10).replace(/-/g, '');
+    return '' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate());
+  }
+  function ymdLabel(ymd){
+    if (!ymd || ymd.length !== 8) return '—';
+    var y = +ymd.slice(0, 4), m = +ymd.slice(4, 6), d = +ymd.slice(6, 8);
+    var wd = ['일', '월', '화', '수', '목', '금', '토'][new Date(y, m - 1, d).getDay()];
+    return y + '-' + pad(m) + '-' + pad(d) + ' (' + wd + ')';
+  }
+  function ymdShift(ymd, delta){
+    var y = +ymd.slice(0, 4), m = +ymd.slice(4, 6), d = +ymd.slice(6, 8);
+    return kstYmd(new Date(y, m - 1, d + delta));
+  }
+  function orderYmd(o){
+    if (o.ymd) return o.ymd;
+    if (!o.createdAt) return '';
+    var d = new Date(o.createdAt);
+    return isNaN(d.getTime()) ? '' : kstYmd(d);
+  }
+
+  function paintBizChip(){
+    var c = $('#bizChip');
+    if (!c) return;
+    c.className = 'hdr-status' + (CFG.status === 'open' ? '' : ' ' + CFG.status);
+    var t = $('#bizChipText');
+    if (t) t.textContent = STATUS_TXT[CFG.status] || '영업중';
+    c.title = '현재 ' + (STATUS_TXT[CFG.status] || '영업중') + ' · 매장 설정에서 바꾸기';
+  }
+
+  function subConfig(){
+    if (!db) return;
+    db.ref('orders/_config/stores/' + CFG_STORE).on('value', function(snap){
+      CFG = normCfg(snap.val());
+      paintBizChip();
+      if (S.tab === 'settle') renderSettle();
+      else if (S.tab === 'config') syncConfigUI();
+      if (S.tab === 'orders' && S.detailId) renderDetail();
+    }, function(){});
+  }
+
+  function cfgNodeFor(cur, storeCfg){
+    var now = new Date().toISOString();
+    var base = {
+      id: '_config', seq: 0, no: '0000', ymd: kstYmd(),
+      createdAt: (cur && cur.createdAt) || now, updatedAt: now,
+      type: 'takeout', addr: '', addrDetail: '', phone: '', memo: '',
+      items: [{ id: '_cfg', name: '(설정)', price: 0, qty: 0 }],
+      total: 0, pay: { method: 'onsite', prepaid: false, onsite: 'card' },
+      status: 'canceled', kind: 'config'
+    };
+    var stores = {};
+    if (cur && cur.stores && typeof cur.stores === 'object'){
+      Object.keys(cur.stores).forEach(function(k){ stores[k] = cur.stores[k]; });
+    }
+    stores[CFG_STORE] = storeCfg;
+    base.stores = stores;
+    return base;
+  }
+
+  function saveCfg(patch){
+    if (!db) return Promise.reject(new Error('offline'));
+    return db.ref('orders/_config').once('value').then(function(snap){
+      var cur = snap.val() || {};
+      var curStore = (cur.stores && cur.stores[CFG_STORE]) ? cur.stores[CFG_STORE] : {};
+      var store = {};
+      Object.keys(curStore).forEach(function(k){ store[k] = curStore[k]; });
+      Object.keys(patch).forEach(function(k){ store[k] = patch[k]; });
+      store.name = store.name || '신전떡볶이 안산중앙역점';
+      store.updatedAt = new Date().toISOString();
+      return db.ref('orders/_config').set(cfgNodeFor(cur, store));
+    });
+  }
 
   /* ---------- helpers ---------- */
   function $(s, r){ return (r || document).querySelector(s); }
@@ -573,6 +778,8 @@ var POS_PIN = '8389';
       phone: String(o.phone || ''),
       memo: String(o.memo || ''),
       items: items,
+      subtotal: Number(o.subtotal != null ? o.subtotal : (Number(o.total) || 0) - (Number(o.deliveryFee) || 0)) || 0,
+      deliveryFee: Number(o.deliveryFee) || 0,
       total: Number(o.total) || 0,
       pay: pay,
       status: st,
@@ -589,7 +796,14 @@ var POS_PIN = '8389';
 
   function listFrom(val){
     if (!val || typeof val !== 'object') return [];
-    return Object.keys(val).map(function(k){ return normalize(val[k]); })
+    return Object.keys(val).map(function(k){
+      var raw = val[k];
+      if (!raw || typeof raw !== 'object') return null;
+      if (raw.kind === 'config') return null;          /* 설정 레코드 제외 */
+      var o = normalize(raw);
+      if (o && o.id && o.id.charAt(0) === '_') return null;
+      return o;
+    })
       .filter(Boolean).sort(function(a, b){ return (b.seq || 0) - (a.seq || 0); });
   }
 
@@ -700,7 +914,8 @@ var POS_PIN = '8389';
         '<span class="tk-type">' + (o.type === 'delivery' ? '🛵 배달' : '🥡 포장') + '</span>' +
       '</div>' +
       '<div class="tk-items">' + rows + '</div>' +
-      '<div class="tk-bot"><span class="tk-total">' + won(o.total) + '</span>' + badge + '</div>' +
+      '<div class="tk-bot"><span class="tk-total">' + won(o.total) + '</span>' +
+        '<span class="tk-alk">알림톡 ' + won(alkFor(o).total) + '</span>' + badge + '</div>' +
       (o.memo ? '<div class="tk-memo">요청 · ' + esc(o.memo) + '</div>' : '') +
       (o.status === 'canceled' ? '<div class="tk-cancel">주문 취소됨 · ' + esc(o.cancelReason || '사유 없음') + '</div>' : '') +
     '</button>';
@@ -773,6 +988,7 @@ var POS_PIN = '8389';
       '<div class="cu-block"><div class="cu-block-t">연락처</div>' +
         '<div class="cu-phone">' + esc(o.phone || '-') + '</div></div>' +
       dest + memo +
+      (o.deliveryFee ? '<div style="text-align:right;font:600 10.5px var(--read);color:#6E5F56;margin-top:8px">배달비 ' + won(o.deliveryFee) + ' 포함</div>' : '') +
       '<div class="cu-total"><span>합계</span><b>' + won(o.total) + '</b></div>' +
       payBox + items + cancel +
       '<div class="cu-foot">24시간 영업 · 문의 ' + esc(S.store.tel) + '<br>맛있게 드세요 🌶</div>' +
@@ -899,6 +1115,7 @@ var POS_PIN = '8389';
                 (o.status === 'done' ? '' : '<button class="abtn primary" id="nextBtn">다음 단계 · ' + esc(next.t) + '</button>')) +
           '</div>' +
           thinkHTML(o) +
+          alkHTML(o) +
         '</div>' +
       '</div>';
 
@@ -929,9 +1146,211 @@ var POS_PIN = '8389';
   }
 
   function render(){
+    renderTabs();
+    if (S.tab === 'settle'){ renderSettle(); return; }
+    if (S.tab === 'config'){ renderConfig(); return; }
     renderStats();
     renderFilters();
     if (S.detailId) renderDetail(); else renderList();
+  }
+
+  function renderTabs(){
+    $$('#tabs button').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-tab') === S.tab));
+    });
+    var vo = $('#viewOrders'), vs = $('#viewSettle'), vc = $('#viewConfig');
+    if (vo) vo.hidden = (S.tab !== 'orders');
+    if (vs) vs.hidden = (S.tab !== 'settle');
+    if (vc) vc.hidden = (S.tab !== 'config');
+  }
+
+  function setTab(t){
+    S.tab = t;
+    if (t === 'settle' && !S.settleYmd) S.settleYmd = kstYmd();
+    render();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  /* ---------- 알림톡 발송 예정 로그 ---------- */
+  function alkFor(o){
+    var per = 10;
+    var cap = 50;
+    var names = o.type === 'takeout'
+      ? ['접수 안내', '조리 시작 안내', '포장 완료 안내', '수령 안내']
+      : ['접수 안내', '조리 시작 안내', '배달 출발 안내', '배달 완료 안내'];
+    var sentIdx = 1;
+    if (o.status === 'done') sentIdx = 4;
+    else if (o.status === 'called') sentIdx = 3;
+    var rows = names.map(function(n, i){
+      return { t: n, sent: i < sentIdx, fee: i < sentIdx ? per : 0 };
+    });
+    if (o.status === 'canceled'){
+      rows = [{ t: '접수 안내', sent: true, fee: per }, { t: '취소 안내', sent: true, fee: per }];
+    }
+    var count = rows.filter(function(r){ return r.sent; }).length;
+    return { rows: rows, count: count, total: Math.min(cap, count * per), per: per, cap: cap };
+  }
+
+  function alkHTML(o){
+    var a = alkFor(o);
+    return '<section class="card">' +
+      '<div class="card-head"><h3>알림톡 발송 예정</h3><span class="chip">1건 ' + a.per + '원</span></div>' +
+      '<div class="alk">' + a.rows.map(function(r){
+        return '<div class="alk-row ' + (r.sent ? 'sent' : 'next') + '">' +
+                 '<span class="dot"></span><span class="t">' + esc(r.t) + '</span>' +
+                 '<span class="f">' + (r.sent ? r.per + '원 발송' : '대기') + '</span></div>';
+      }).join('') +
+      '</div>' +
+      '<div class="alk-total"><span>알림톡 차감 (' + a.count + '건)</span><b>' + won(a.total) + '</b></div>' +
+      '<p class="tk-note">주문 1건당 최대 ' + a.cap + '원(5건)까지 파급됩니다. 실제 발송 연동 전까지는 예상 내역만 보여줍니다.</p>' +
+    '</section>';
+  }
+
+  /* ---------- 일별 통계 · 정산 ---------- */
+  function dayStats(ymd){
+    var list = S.orders.filter(function(o){ return orderYmd(o) === ymd; });
+    var valid = list.filter(function(o){ return o.status !== 'canceled'; });
+    var canceled = list.filter(function(o){ return o.status === 'canceled'; });
+    var gross = valid.reduce(function(a, o){ return a + (Number(o.total) || 0); }, 0);
+    var fee = Math.round(gross * (Number(CFG.feeRate) || 0) / 100);
+    var alim = valid.length * (Number(CFG.alimtalkFee) || 50);
+    return {
+      list: list, valid: valid, canceled: canceled, gross: gross,
+      fee: fee, alim: alim, payout: gross - fee - alim,
+      count: valid.length, cancelCount: canceled.length,
+      aov: valid.length ? Math.round(gross / valid.length) : 0
+    };
+  }
+
+  function renderSettle(){
+    var box = $('#viewSettle');
+    if (!box) return;
+    var ymd = S.settleYmd || kstYmd();
+    if (!S.settleYmd) S.settleYmd = ymd;
+    var st = dayStats(ymd);
+
+    var keys = {};
+    S.orders.forEach(function(o){ var k = orderYmd(o); if (k) keys[k] = true; });
+    var dayList = Object.keys(keys).sort().reverse().slice(0, 14);
+
+    box.innerHTML =
+      '<div class="daybar">' +
+        '<button class="nav" type="button" id="dPrev" aria-label="전날">◀</button>' +
+        '<b>' + esc(ymdLabel(ymd)) + '</b>' +
+        '<button class="nav" type="button" id="dNext" aria-label="다음날">▶</button>' +
+        '<button class="today" type="button" id="dToday">오늘</button>' +
+      '</div>' +
+      '<div class="scards">' +
+        '<div class="sc rev"><span>실매출 (취소 제외)</span><b>' + num(st.gross) + '<em>원</em></b></div>' +
+        '<div class="sc"><span>주문 / 취소</span><b>' + st.count + '<em>건</em> · ' + st.cancelCount + '</b></div>' +
+        '<div class="sc"><span>객단가</span><b>' + num(st.aov) + '<em>원</em></b></div>' +
+        '<div class="sc"><span>정산 예정</span><b>' + num(st.payout) + '<em>원</em></b></div>' +
+      '</div>' +
+      '<div class="calc">' +
+        '<h3>정산 내역 · ' + esc(ymdLabel(ymd)) + '</h3>' +
+        '<div class="row"><span>총 주문 금액 (취소 제외 ' + st.count + '건)</span><b>' + won(st.gross) + '</b></div>' +
+        '<div class="row"><span>플랫폼 수수료 ' + CFG.feeRate + '%</span><b class="minus">-' + won(st.fee) + '</b></div>' +
+        '<div class="row"><span>알림톡 차감 (건당 ' + CFG.alimtalkFee + '원 × ' + st.count + '건)</span><b class="minus">-' + won(st.alim) + '</b></div>' +
+        '<div class="row total"><span>사장님 정산 예정액</span><b>' + won(st.payout) + '</b></div>' +
+        '<p class="note">실매출 = 취소 제외 주문 합계(배달비 포함). 정산액 = 실매출 - 플랫폼 수수료 - 알림톡 차감. 취소 주문은 매출·수수료·알림톡 모두에서 빠집니다. 수수료율·알림톡 단가는 본사(통합 관리자) 설정을 따릅니다.</p>' +
+      '</div>' +
+      '<div class="dlist">' +
+        '<h3>일별 내역 (최근 14일)</h3>' +
+        (dayList.length
+          ? '<table class="dtable"><thead><tr><th>날짜</th><th class="r">주문</th><th class="r">실매출</th><th class="r">수수료</th><th class="r">알림톡</th><th class="r">정산액</th></tr></thead><tbody>' +
+            dayList.map(function(k){
+              var x = dayStats(k);
+              return '<tr data-d="' + k + '"' + (k === ymd ? ' class="sel"' : '') + '>' +
+                '<td>' + esc(ymdLabel(k)) + '</td><td class="r">' + x.count + '</td>' +
+                '<td class="r">' + num(x.gross) + '</td><td class="r">' + num(x.fee) + '</td>' +
+                '<td class="r">' + num(x.alim) + '</td><td class="r">' + num(x.payout) + '</td></tr>';
+            }).join('') + '</tbody></table>'
+          : '<p class="cfgnote">아직 주문 내역이 없습니다. 손님이 주문하면 여기에 일별로 쌓입니다.</p>') +
+      '</div>';
+
+    $('#dPrev').addEventListener('click', function(){ S.settleYmd = ymdShift(ymd, -1); renderSettle(); });
+    $('#dNext').addEventListener('click', function(){ S.settleYmd = ymdShift(ymd, 1); renderSettle(); });
+    $('#dToday').addEventListener('click', function(){ S.settleYmd = kstYmd(); renderSettle(); });
+    $$('#viewSettle tr[data-d]').forEach(function(tr){
+      tr.addEventListener('click', function(){ S.settleYmd = tr.getAttribute('data-d'); renderSettle(); });
+    });
+  }
+
+  /* ---------- 매장 설정 ---------- */
+  function cfgInput(label, id, val, hint){
+    return '<label class="cfgfield"><span>' + esc(label) + '</span>' +
+      '<input id="' + id + '" type="text" inputmode="numeric" value="' + esc(String(val)) + '">' +
+      '<span class="hintline">' + esc(hint) + '</span></label>';
+  }
+
+  function renderConfig(){
+    var box = $('#viewConfig');
+    if (!box) return;
+    var cats = {};
+    (window.POS_MENU || []).forEach(function(m){ (cats[m.cat] = cats[m.cat] || []).push(m); });
+    var soldCount = Object.keys(CFG.soldout).filter(function(k){ return CFG.soldout[k]; }).length;
+    var saved = CFG.updatedAt ? new Date(CFG.updatedAt) : null;
+    var savedTxt = (saved && !isNaN(saved.getTime())) ? fmtDT(saved.toISOString()) : '아직 없음';
+
+    box.innerHTML =
+      '<div class="cfgsec">' +
+        '<h3>영업 상태</h3>' +
+        '<p class="sub">바꾸면 손님 QR 화면에 바로 반영됩니다. 영업중이 아니면 손님 주문이 막힙니다.</p>' +
+        '<div class="statustabs" id="stTabs">' +
+          '<button type="button" data-st="open" aria-pressed="' + (CFG.status === 'open') + '">영업중</button>' +
+          '<button type="button" data-st="break" aria-pressed="' + (CFG.status === 'break') + '">브레이크타임</button>' +
+          '<button type="button" data-st="closed" aria-pressed="' + (CFG.status === 'closed') + '">영업종료</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="cfgsec">' +
+        '<h3>배달 정책</h3>' +
+        '<p class="sub">손님 주문서에서 배달비가 자동 계산되고, 최소주문금액을 못 채우면 주문이 막힙니다.</p>' +
+        '<div class="cfgfields">' +
+          cfgInput('최소주문금액', 'cfgMin', CFG.minOrder, '원 · 0이면 제한 없음(배달 주문)') +
+          cfgInput('기본 배달비', 'cfgFee', CFG.deliveryFee, '원 · 포장 주문은 배달비 없음') +
+          cfgInput('무료배달 기준', 'cfgFree', CFG.freeDeliveryOver, '원 · 0이면 무료배달 없음') +
+        '</div>' +
+        '<button class="cfgsave" type="button" id="cfgSave">손님 화면에 저장</button>' +
+        '<p class="cfgnote">플랫폼 수수료 ' + CFG.feeRate + '% · 알림톡 건당 ' + CFG.alimtalkFee + '원은 본사(통합 관리자)에서 정합니다. 마지막 저장: ' + esc(savedTxt) + '</p>' +
+      '</div>' +
+      '<div class="cfgsec">' +
+        '<h3>메뉴 품절 <span id="soldCountTxt" style="font:600 11px var(--read);color:var(--ink-3)">' + soldCount + '개 품절</span></h3>' +
+        '<p class="sub">켜 두면 손님 화면에서 그 메뉴를 담을 수 없습니다(품절 표시).</p>' +
+        '<div class="soldgrid" id="soldGrid">' +
+          Object.keys(cats).map(function(cat){
+            return '<div class="cfgcat">' + esc(cat) + '</div>' + cats[cat].map(function(m){
+              var on = !!CFG.soldout[m.id];
+              return '<div class="soldrow' + (on ? ' is-sold' : '') + '" data-row="' + esc(m.id) + '">' +
+                '<span class="nm">' + esc(m.name) + '</span>' +
+                '<span class="pr">' + num(m.price) + '원</span>' +
+                '<button class="tsw" type="button" role="switch" data-so="' + esc(m.id) + '" aria-checked="' + on + '" aria-pressed="' + on + '" aria-label="' + esc(m.name) + ' 품절"><i></i></button></div>';
+            }).join('');
+          }).join('') +
+        '</div>' +
+        '<p class="cfgnote">품절은 저장 즉시 적용됩니다. 하나씩 바꿀 때마다 자동 저장됩니다.</p>' +
+      '</div>';
+  }
+
+  function syncConfigUI(){
+    if (S.tab !== 'config' || !$('#viewConfig')) return;
+    $$('#stTabs button').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-st') === CFG.status));
+    });
+    $$('#viewConfig [data-so]').forEach(function(b){
+      var id = b.getAttribute('data-so');
+      var on = !!CFG.soldout[id];
+      b.setAttribute('aria-pressed', String(on));
+      b.setAttribute('aria-checked', String(on));
+      var row = b.closest('[data-row]');
+      if (row) row.classList.toggle('is-sold', on);
+    });
+    ['cfgMin', 'cfgFee', 'cfgFree'].forEach(function(id){
+      var el = $('#' + id);
+      if (!el || el === document.activeElement) return;
+      el.value = String(id === 'cfgMin' ? CFG.minOrder : (id === 'cfgFee' ? CFG.deliveryFee : CFG.freeDeliveryOver));
+    });
+    var cnt = $('#soldCountTxt');
+    if (cnt) cnt.textContent = Object.keys(CFG.soldout).filter(function(k){ return CFG.soldout[k]; }).length + '개 품절';
   }
 
   /* ---------- data ---------- */
@@ -1127,9 +1546,73 @@ var POS_PIN = '8389';
     if (INIT && INIT.store) S.store = INIT.store;
     render();
     paintSound();
+    paintBizChip();
     subscribe();
+    subConfig();
     if (!db) toast('실시간 연결에 실패했어요. 새로고침해 주세요.');
   }
+
+  /* ---------- 탭 · 매장 설정 저장 ---------- */
+  function menuName(id){
+    var out = id;
+    (window.POS_MENU || []).forEach(function(m){ if (m.id === id) out = m.name; });
+    return out;
+  }
+
+  $('#tabs').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-tab]');
+    if (!b) return;
+    setTab(b.getAttribute('data-tab'));
+  });
+  $('#bizChip').addEventListener('click', function(){ setTab('config'); });
+
+  $('#viewConfig').addEventListener('click', function(e){
+    var st = e.target.closest('#stTabs button[data-st]');
+    if (st){
+      var v = st.getAttribute('data-st');
+      $$('#stTabs button').forEach(function(b){ b.setAttribute('aria-pressed', String(b === st)); });
+      saveCfg({ status: v }).then(function(){
+        toast('영업 상태를 "' + STATUS_TXT[v] + '"(으)로 바꿨아요. 손님 화면에 바로 반영됩니다.');
+      }).catch(function(){ toast('저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.'); });
+      return;
+    }
+
+    var save = e.target.closest('#cfgSave');
+    if (save){
+      var minEl = $('#cfgMin'), feeEl = $('#cfgFee'), freeEl = $('#cfgFree');
+      var minV = Math.max(0, parseInt(String(minEl.value || '0').replace(/[^0-9]/g, ''), 10) || 0);
+      var feeV = Math.max(0, parseInt(String(feeEl.value || '0').replace(/[^0-9]/g, ''), 10) || 0);
+      var freeV = Math.max(0, parseInt(String(freeEl.value || '0').replace(/[^0-9]/g, ''), 10) || 0);
+      if (minV > 300000 || feeV > 20000 || freeV > 500000){
+        toast('금액을 다시 확인해 주세요 — 최소주문 30만원 · 배달비 2만원 · 무료배달 50만원 이하');
+        return;
+      }
+      save.disabled = true;
+      saveCfg({ minOrder: minV, deliveryFee: feeV, freeDeliveryOver: freeV }).then(function(){
+        save.disabled = false;
+        toast('배달 정책을 저장했어요 — 최소 ' + won(minV) + ' · 배달비 ' + won(feeV) +
+              (freeV ? ' · ' + won(freeV) + ' 이상 무료' : ''));
+      }).catch(function(){
+        save.disabled = false;
+        toast('저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.');
+      });
+      return;
+    }
+
+    var so = e.target.closest('[data-so]');
+    if (so){
+      var id = so.getAttribute('data-so');
+      var next = {};
+      Object.keys(CFG.soldout).forEach(function(k){ if (CFG.soldout[k]) next[k] = true; });
+      var was = !!next[id];
+      if (was) delete next[id]; else next[id] = true;
+      CFG.soldout = next;
+      syncConfigUI();
+      saveCfg({ soldout: next }).then(function(){
+        toast((was ? '품절 해제 · ' : '품절 설정 · ') + menuName(id));
+      }).catch(function(){ toast('저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.'); });
+    }
+  });
 
   $('#refreshBtn').addEventListener('click', function(){ refresh(true); });
   $('#soundBtn').addEventListener('click', function(){
