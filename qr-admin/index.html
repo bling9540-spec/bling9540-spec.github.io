@@ -1004,22 +1004,25 @@
     });
   }
 
-  function applyOrders(val){
-    S.orders = normalizeOrders(val);
-    S.ordersReady = true;
+  function computeLiveStats(){
+    var first = store('sinjeon-ansan');
+    if (!first) return;
     var key = dateKey();
     var today = S.orders.filter(function(o){
       if (o.status === 'canceled') return false;
       if (o.ymd) return o.ymd === key;
       return o.createdAt ? dateKey(new Date(o.createdAt)) === key : false;
     });
-    var first = store('sinjeon-ansan');
-    if (first){
-      first.stats.orders = today.length;
-      first.stats.revenue = today.reduce(function(a,o){ return a + (o.total || 0); }, 0);
-      first.stats.fresh = today.filter(function(o){ return o.status === 'new'; }).length;
-      first.stats.lastAt = today.length ? today[0].createdAt : null;
-    }
+    first.stats.orders = today.length;
+    first.stats.revenue = today.reduce(function(a,o){ return a + (o.total || 0); }, 0);
+    first.stats.fresh = today.filter(function(o){ return o.status === 'new'; }).length;
+    first.stats.lastAt = today.length ? today[0].createdAt : null;
+  }
+
+  function applyOrders(val){
+    S.orders = normalizeOrders(val);
+    S.ordersReady = true;
+    computeLiveStats();
     S.lastSync = new Date();
     renderAll();
     updateLive();
@@ -1677,18 +1680,7 @@
 
   function applyLiveToFirst(){
     /* 초기화 후 1호점 실적은 보유한 주문 데이터로 재계산 */
-    var first = store('sinjeon-ansan');
-    if (!first) return;
-    var key = dateKey();
-    var today = S.orders.filter(function(o){
-      if (o.status === 'canceled') return false;
-      if (o.ymd) return o.ymd === key;
-      return o.createdAt ? dateKey(new Date(o.createdAt)) === key : false;
-    });
-    first.stats.orders = today.length;
-    first.stats.revenue = today.reduce(function(a,o){ return a + (o.total || 0); }, 0);
-    first.stats.fresh = today.filter(function(o){ return o.status === 'new'; }).length;
-    first.stats.lastAt = today.length ? today[0].createdAt : null;
+    computeLiveStats();
   }
 
   /* ---------------- boot ---------------- */
@@ -1696,9 +1688,16 @@
     var d = new Date();
     $('#clock').textContent = pad(d.getHours()) + ':' + pad(d.getMinutes());
     $('#todayTag').textContent = todayLabel();
+    var k = dateKey(d);
+    if (S.dayKey && S.dayKey !== k){
+      S.dayKey = k;
+      computeLiveStats();
+      renderAll();
+    }
   }
 
   function boot(){
+    S.dayKey = dateKey();
     restore();
     bind();
     clock();
