@@ -534,7 +534,7 @@
       <p class="addr" id="storeAddr">경기도 안산시 단원구 중앙대로 899<br>롯데프라자 2층 226~228호</p>
       <div class="hero-actions">
         <a href="tel:031-439-8389" id="storeTel">📞 031-439-8389</a>
-        <span>🕒 24시간 영업</span>
+        <span id="openLine">🕒 24시간 영업</span>
         <span>🛵 배달 · 🥡 포장</span>
       </div>
     </section>
@@ -750,6 +750,11 @@ var DATA_GROUPS = {"taste":{"id":"taste","name":"맛 선택","required":true,"ma
       html += '<div class="store-notice">📢 ' + esc(CFG.notice) + '</div>';
     }
     box.innerHTML = html;
+    var ol = $('#openLine');
+    if (ol){
+      ol.textContent = CFG.status === 'open' ? '🕒 영업중'
+        : (CFG.status === 'break' ? '☕ 브레이크타임' : '🌙 영업종료');
+    }
     if (CFG.csTel){
       var t = $('#csFootTel');
       if (t) t.textContent = CFG.csTel;
