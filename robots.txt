@@ -3,3 +3,4 @@ Allow: /
 
 Sitemap: https://bling9540-spec.github.io/sitemap.xml
 Sitemap: https://bling9540-spec.github.io/planbnb-global/sitemap.xml
+Sitemap: https://bling9540-spec.github.io/ai-city/sitemap.xml
