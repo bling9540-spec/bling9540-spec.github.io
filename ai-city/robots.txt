@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bling9540-spec.github.io/ai-city/sitemap.xml
